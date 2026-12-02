@@ -1,11 +1,20 @@
 /*!
  * @name YY Zone🎵音源
  * @description 五大平台(wy/tx/kw/kg/mg)聚合直链音源｜基于桌面《洛雪音乐-源》旧源包(41 个 js)逐个实测 + GitHub 上游最新版交叉比对后重建｜每条链路经真实取链 + HTTP Range 音频校验｜按音质能力分层 + 优先级并发 + 串行兜底｜链路健康度与实测延迟动态排序｜结果缓存｜音质自动降级｜kg/mg 支持按歌名跨平台兜底
- * @version 1.3.3
+ * @version 1.4.0
+ * @platform 双端自适应：桌面端含 192k，手机/TV 端自动去掉 192k（也可用导出的手机端专用文件强制关闭）
  * @author YY Zone
  * @license MIT
- * @update 2026-11-26
+ * @update 2026-12-02
  * @changelog
+ *   - 1.4.0 (2026-12-02) 全网复查 + 清死链。重新拉取 pdone 仓库当前全部 19 个在线源（changqing/feichangdao/fish/flower/grass/helloworld/huanyin/huibq/hyw/ikun/jiexiang/juhe/qdy/qingliang/sixyin/suyin/xinghai/xinglan/yuningxi），并对旧版每条链路跑逐档回归 + Range 校验，链路 29 → 24 条：
+ *     · wy 新增「星海网易」yy1.zddyr.top（星海 v3.2.22 新后端，带 name+singer+songmid+quality 即出链；实测 320k 9.55MB / 128k 3.82MB / flac24bit 27.4MB 真 flac）、「念心网易」mcp.nianxinxz.com/share/ceshi/wy.php（standard/exhigh/lossless 三档全通）
+ *     · kg「星海KG」修活：老域名 yy.zddyr.top 已停止解析，改用 yy1.zddyr.top 并补 name/singer（新后端裸传 mainHash 会 410），实测 320k 10.79MB / 128k 4.32MB / flac 31.63MB 真无损，音质从「只挂 320k/128k」恢复全档；不再需要 3s 兜底超时
+ *     · 清掉 6 条已死链路：「溯音163」oiapi 结构改成 data.items[0].url 但返回的 mp3 三首样本全部 403、「星海GD」gdstudio 503、「Vkeys」/v2/music/tencent/geturl 取不到直链、「lzmhhhQQ」music.lzmhhh.com 全部 401
+ *     · HYW（103.79.184.97）三个平台全部出列：tx/wy 实测 429「服务繁忙：普通档排队超时（VIP 卡密可优先取链）」约 15.5s，kw 返回的播放地址已指向停解析的 yy.zddyr.top，留着只会拖慢切歌
+ *     · 强制 https 白名单补 kugou.com / kugou.net（星海 KG 返回的 fsandroid.tx.kugou.com 直链实测 https 206 正常，手机端不再被拦明文）
+ *     · 端侧分档：桌面端保留 192k（12-02 实测 wy/kw 192k 全通，未复现上游大面积 400），手机/TV 端自动去掉 192k —— 手机播放器音质阶梯本来只有 flac → 320k → 128k，挂 192k 只会多试一轮死档
+ *     · 本轮复查结论：上游这轮没有第 5 个全新源出现，实质变化集中在「星海换域名+换协议」「念心换域名」；汽水仍是全系入口死亡（vsaa 404 / qs.vip 域名消失 / 抖音只给 60s），继续不接入
  *   - 1.3.3 (2026-11-26) 酷狗链路整修：唯一主链「星海KG」域名 yy.zddyr.top 已整站不解析（ENOENT），实测 0/4 全挂；官方 trackercdn 五种 key 盐值全 Bad key、web getdata err 30020、GD 不支持 kugou、bileizhen kg 401/404、ikun kg 返回同一张图床图片（非音频）均不可用。
  *     新增「酷狗官方(128k)」：m.kugou.com 手机版 getSongInfo?cmd=playInfo&hash=（不带 cookie 也下发 sharefs.kugou.com 完整曲，Range 206 audio/mpeg；付费曲明确回「需要付费」），免费曲 200ms 命中真酷狗音频；「酷我检索备用」升为第二链并修好解析（旧实现 ARTIST 落在固定窗口外 → 歌手恒为空 → 防串歌形同失效，现按「上一条锚点→本条锚点」取 ARTIST，并拒收歌手为空的条目），星海KG 移到末位压 3s 超时等域名自愈；实测 kg 免费曲 200~300ms 命中完整音频，付费曲由官方接口明确回「需要付费」后交给客户端自动换源（不再像旧版那样 0/4 静默全挂）；咪咕两条测速链加 5s 超时
  *   - 1.3.2 (2026-11-26) 网易链路体检：下架 4 条死链（Huibq 503 / FFAPI 拒连 / lzmhhh 401 / 官方匿名 0 命中降为末位）；ikun（8/8·115ms）、bileizhen（8/8·1.3s）提到最前；HYW 降为最后兜底并把单链超时压到 4.5s；httpGet 增加硬超时
@@ -47,6 +56,11 @@
  *   - 已知波动：星海KG 的 128k 档偶发 HTTP 429（上游限流），此时由「酷我检索备用」兜底；星海KG 的 flac 档时快时慢（0.3~18s），已用前后预检超时兜住
  */
 
+// —— 端侧强制开关 ——
+// 本文件（双端自适应版）保持 undefined，由运行环境自动判定；
+// 导出的「手机端专用」文件会把它改成 'mobile'，那样即使误装到桌面端也只给 flac/320k/128k。
+const FORCE_END = undefined
+
 const { EVENT_NAMES, request, on, send } = globalThis.lx
 
 // ==================== 可调参数 ====================
@@ -69,16 +83,36 @@ const TAG = '[YY Zone]'
 // ==================== 平台与音质 ====================
 const PLATFORM_NAMES = { wy: '网易云音乐', tx: 'QQ音乐', kw: '酷我音乐', kg: '酷狗音乐', mg: '咪咕音乐' }
 
+/**
+ * 端侧判定：手机/TV 端不支持 192k（播放器本身的音质阶梯就是 flac → 320k → 128k，
+ * 手机端再挂 192k 只会让降级多试一轮死档、多等一次超时）。
+ * 判定顺序：FORCE_END 强写（导出手机端专用文件时改成 'mobile'）→ nodejs-mobile 的 process.platform=android
+ *          → 洛雪宿主 lx.env='mobile'。桌面端（Windows/macOS）恒为 desktop，保留 192k。
+ */
+const END = (() => {
+  if (FORCE_END) return FORCE_END
+  /* 宿主显式钉的端侧（手机后端 server/music.js 装载前会写 globalThis.YYZONE_END='mobile'） */
+  try {
+    const g = (typeof globalThis !== 'undefined' && globalThis && globalThis.YYZONE_END) || ''
+    if (g === 'mobile') return 'mobile'
+    if (g === 'desktop') return 'desktop'
+  } catch (e) {}
+  try { if (typeof process !== 'undefined' && process && process.platform === 'android') return 'mobile' } catch (e) {}
+  try { if (typeof lx !== 'undefined' && lx && typeof lx.env === 'string' && /mobile|android|tv/i.test(lx.env)) return 'mobile' } catch (e) {}
+  return 'desktop'
+})()
+const IS_MOBILE = END === 'mobile'
+
 const PLATFORM_QUALITY = {
-  wy: ['flac', '320k', '192k', '128k'],
+  wy: ['flac', '320k'].concat(IS_MOBILE ? [] : ['192k'], ['128k']),
   tx: ['flac', '320k', '128k'],
-  kw: ['flac', '320k', '192k', '128k'],
+  kw: ['flac', '320k'].concat(IS_MOBILE ? [] : ['192k'], ['128k']),
   kg: ['flac', '320k', '128k'],
   mg: ['320k', '128k'],
 }
 
-// 音质从高到低，用于降级
-const Q_ORDER = ['flac24bit', 'flac', '320k', '192k', '128k']
+// 音质从高到低，用于降级（手机端不含 192k，避免往死档上降级）
+const Q_ORDER = ['flac24bit', 'flac', '320k'].concat(IS_MOBILE ? [] : ['192k'], ['128k'])
 
 // ==================== HTTP 层 ====================
 function httpGet(url, opts = {}) {
@@ -232,8 +266,10 @@ const WY_BR = { flac24bit: '999000', flac: '999000', '320k': '320000', '192k': '
 const GD_BR = { flac24bit: '999', flac: '999', '320k': '320', '192k': '192', '128k': '128' }
 const KW_BR = { flac24bit: '4000kflac', flac: '2000kflac', '320k': '320kmp3', '192k': '192kmp3', '128k': '128kmp3' }
 const TX_YF = { flac24bit: '母带', flac: 'SQ', '320k': 'HQ', '192k': 'HQ', '128k': '标准' }
-// pdone 11-08 新源带来的端点音质映射
+// pdone 11-08 新源带来的端点音质映射（ffapi 已停服，映射留档）
 const FFAPI_Q = { flac24bit: 'lossless', flac: 'lossless', '320k': 'exhigh', '192k': 'exhigh', '128k': 'standard' }
+/* 念心 wy 等级参数（2026-12 版接口：standard/exhigh/lossless 三档，实测三档全通） */
+const NX_WY_LV = { flac24bit: 'lossless', flac: 'lossless', '320k': 'exhigh', '192k': 'exhigh', '128k': 'standard' }
 /* bileizhen 网易音质档映射（r74 实测 lossless/exhigh/standard 三档均出音频流） */
 const BIZ_LEVEL = { flac24bit: 'lossless', flac: 'lossless', '320k': 'exhigh', '192k': 'exhigh', '128k': 'standard' }
 const HW_KW_LV = { flac24bit: '2000', flac: '2000', '320k': '320', '192k': '320', '128k': '320' }
@@ -322,14 +358,17 @@ const CHAIN = {
       build: c => `https://api.bileizhen.top/api/netease?id=${enc(c.id)}&level=${BIZ_LEVEL[c.q] || 'exhigh'}`,
     },
     {
-      name: '溯音163',
-      from: '旧包 溯音系 / 上游 922 接口 · r74 覆盖约 4 成，但命中只需 136ms',
-      build: c => `https://oiapi.net/api/Music_163?id=${enc(c.id)}`,
+      name: '星海网易',
+      from: 'pdone 2026-11-30 星海 v3.2.22 新后端 yy1.zddyr.top（老域名 yy.zddyr.top 已停解析）· 12-02 实测 320k 9.55MB / 128k 3.82MB / flac24bit 27.4MB 真 flac，全档 206',
+      // 只要 name+singer+songmid+quality 就出链，interval/albumName 可省
+      timeout: 6000,
+      build: c => `https://yy1.zddyr.top/lx/api/?source=netease&name=${enc(c.name)}&singer=${enc(c.singer)}&songmid=${enc(c.id)}&quality=${enc(c.q)}`,
     },
     {
-      name: '星海GD',
-      from: '上游 星海 / GD Studio 公开接口 · r74 覆盖 5/8，平均 2.8s',
-      build: c => `https://music-api.gdstudio.xyz/api.php?types=url&source=netease&id=${enc(c.id)}&br=${GD_BR[c.q] || '320'}`,
+      name: '念心网易',
+      from: 'pdone 12 月念心新域名 mcp.nianxinxz.com/share/ceshi/wy.php（旧 music.nxinxz.com 已只剩 kw）· 12-02 实测 standard/exhigh/lossless 三档全通，lossless 真 flac',
+      timeout: 6000,
+      build: c => `https://mcp.nianxinxz.com/share/ceshi/wy.php?id=${enc(c.id)}&level=${NX_WY_LV[c.q] || 'exhigh'}`,
     },
     {
       name: '网易官方',
@@ -337,14 +376,6 @@ const CHAIN = {
       build: c => `https://music.163.com/api/song/enhance/player/url?id=${enc(c.id)}&ids=%5B${enc(c.id)}%5D&br=${WY_BR[c.q] || '320000'}`,
       headers: H_WY,
       timeout: 4000,
-    },
-    {
-      name: 'HYW',
-      from: '上游 HYW 公益版 · r74 覆盖 3/8 且单次 6.7s 起（失败要等 12s），只留 320k/128k 当最后兜底',
-      // 只认 flac/320k/128k，192k 会 HTTP 400；超时压到 4.5s，别让它拖住切歌
-      q: ['320k', '128k'],
-      timeout: 4500,
-      build: c => `http://103.79.184.97/api/music/url?source=wy&songId=${enc(c.id)}&quality=${c.q}&key=6C1F-53W0-GRKI-EVFG`,
     },
   ],
 
@@ -354,11 +385,6 @@ const CHAIN = {
       from: '上游 Vkeys 公开接口',
       q: ['flac24bit', 'flac'],
       build: c => `https://api.vkeys.cn/music/tencent/song/link?mid=${enc(c.id)}`,
-    },
-    {
-      name: 'Vkeys',
-      from: '上游 Vkeys 公开接口',
-      build: c => `https://api.vkeys.cn/v2/music/tencent/geturl?mid=${enc(c.id)}`,
     },
     {
       name: '收集聚合QQ',
@@ -376,11 +402,6 @@ const CHAIN = {
       build: c => `https://api.liuyunidc.cn/baimusic/musicurl.php?source=tx&musicId=${enc(c.id)}&quality=${enc(c.q)}`,
     },
     {
-      name: 'HYW',
-      from: '上游 HYW 公益版',
-      build: c => `http://103.79.184.97/api/music/url?source=tx&songId=${enc(c.id)}&quality=${c.q}&key=6C1F-53W0-GRKI-EVFG`,
-    },
-    {
       name: 'HuibqQQ',
       from: '旧包 Huibq v1.2.0（在线最新版入口）',
       build: c => `https://lxmusicapi.onrender.com/url/tx/${enc(c.id)}/${enc(c.q)}`,
@@ -390,17 +411,6 @@ const CHAIN = {
       name: '讯汇QQ',
       from: 'pdone 11-08 新增源 轻量音源 v2.1.0（qingliang）实测最稳新端点，music_url 字段',
       build: c => `https://api.xunhuisi.store/API/QQMusic/Song.php?mid=${enc(c.id)}&type=json`,
-    },
-    {
-      name: 'lzmhhhQQ',
-      from: 'pdone 11-08 新增源 轻量音源 v2.1.0（qingliang），POST 表单，固定 320k',
-      q: ['320k'],
-      build: () => 'https://music.lzmhhh.com/api/music/url',
-      opts: c => ({
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Referer: 'https://music.lzmhhh.com/' },
-        body: `id=${enc(c.id)}&type=qq`,
-      }),
     },
   ],
 
@@ -437,12 +447,6 @@ const CHAIN = {
       name: '酷我surl版',
       from: '旧包 小熊猫 / 晴天 同款 mobi 接口',
       build: c => `https://mobi.kuwo.cn/mobi.s?f=web&rid=${enc(c.id)}&br=${KW_BR[c.q] || '320kmp3'}&source=jiakong&type=convert_url_with_sign&surl=1`,
-    },
-    {
-      name: 'HYW',
-      from: '上游 HYW 公益版',
-      q: ['flac24bit', 'flac', '320k', '128k'],
-      build: c => `http://103.79.184.97/api/music/url?source=kw&songId=${enc(c.id)}&quality=${c.q}&key=6C1F-53W0-GRKI-EVFG`,
     },
     {
       name: '海棠w酷我',
@@ -486,11 +490,10 @@ const CHAIN = {
     },
     {
       name: '星海KG',
-      from: '上游 星海 · 2026-11-26 体检：接口域名已整站不解析（ENOENT），保留在末位只为域名恢复后自动复活',
-      // 上游 flac 支持不稳（偶发 KG_SONG_NOT_FOUND 且耗时 2~18s），只挂 320k/128k，flac 请求走降级
-      q: ['320k', '128k'],
-      timeout: 3000,
-      build: c => `https://yy.zddyr.top/lx/api/?source=kg&quality=${enc(c.q)}&mainHash=${enc(c.id)}`,
+      from: 'pdone 2026-11-30 星海 v3.2.22 新后端 yy1.zddyr.top（老域名 yy.zddyr.top 已整站不解析）· 12-02 实测 320k 10.79MB / 128k 4.32MB / flac 31.63MB 真无损，全档 206',
+      // 新后端必须带 name+singer+songmid 才出链，裸传 mainHash 会 410
+      timeout: 6000,
+      build: c => `https://yy1.zddyr.top/lx/api/?source=kg&name=${enc(c.name)}&singer=${enc(c.singer)}&songmid=${enc(c.id)}&quality=${enc(c.q)}`,
       headers: { 'User-Agent': 'Mozilla/5.0' },
     },
   ],
@@ -645,7 +648,7 @@ function precheck(url) {
  * 覆盖：酷我(car-er/other-er/kw-er)、网易(m701/m801 music.126.net)、
  *      QQ(ws/isure/aqqmusic stream.qqmusic.qq.com、aqqmusic.tc.qq.com)、咪咕(freetyst.nf.migu.cn)
  */
-const SECURE_RE = /^http:\/\/(?:[a-z0-9-]+\.)*(?:kuwo\.cn|music\.126\.net|qqmusic\.qq\.com|tc\.qq\.com|migu\.cn)\//i
+const SECURE_RE = /^http:\/\/(?:[a-z0-9-]+\.)*(?:kuwo\.cn|music\.126\.net|qqmusic\.qq\.com|tc\.qq\.com|migu\.cn|kugou\.com|kugou\.net)\//i
 function toSecure(url) {
   if (typeof url !== 'string') return url
   return SECURE_RE.test(url) ? url.replace(/^http:/i, 'https:') : url
@@ -803,5 +806,5 @@ send(EVENT_NAMES.inited, { openDevTools: false, sources: sourceConfig })
 // 供离线测试脚本调用（载入后可用 node test-chains.js 逐链路实测）
 globalThis.__X = { CFG, CHAIN, getUrl, runLink, tryChain, pickUrl, health, sourceConfig, parseKuwoSearch, pickKuwoExact, toSecure }
 
-console.log(`${TAG} YY Zone🎵音源 v1.3.3 已加载 —— wy/tx/kw/kg/mg，共 ` +
+console.log(`${TAG} YY Zone🎵音源 v1.4.0（${IS_MOBILE ? '手机/TV端·无192k' : '桌面端·含192k'}）已加载 —— wy/tx/kw/kg/mg，共 ` +
   Object.keys(CHAIN).map(p => p + ':' + CHAIN[p].length).join(' / '))
