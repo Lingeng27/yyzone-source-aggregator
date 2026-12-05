@@ -1,6 +1,6 @@
 {
   "name": "YY ZONE 点播源库",
-  "updatedAt": "2026-12-04T23:39:27Z",
+  "updatedAt": "2026-12-05T22:55:56Z",
   "count": 20,
   "unavailable": [],
   "sources": [
@@ -16,8 +16,8 @@
       ],
       "priority": 0,
       "searchable": true,
-      "ms": 388,
-      "total": 166923,
+      "ms": 540,
+      "total": 167090,
       "path": "from"
     },
     {
@@ -31,8 +31,8 @@
       ],
       "priority": 1,
       "searchable": true,
-      "ms": 1252,
-      "total": 76425,
+      "ms": 997,
+      "total": 76498,
       "path": "from"
     },
     {
@@ -46,8 +46,8 @@
       ],
       "priority": 2,
       "searchable": true,
-      "ms": 163,
-      "total": 118378,
+      "ms": 427,
+      "total": 118460,
       "path": "from"
     },
     {
@@ -61,8 +61,8 @@
       ],
       "priority": 3,
       "searchable": false,
-      "ms": 630,
-      "total": 120032,
+      "ms": 503,
+      "total": 120114,
       "path": "from"
     },
     {
@@ -76,8 +76,8 @@
       ],
       "priority": 4,
       "searchable": false,
-      "ms": 113,
-      "total": 118971,
+      "ms": 505,
+      "total": 119053,
       "path": "from"
     },
     {
@@ -90,8 +90,8 @@
       ],
       "priority": 5,
       "searchable": true,
-      "ms": 202,
-      "total": 119454,
+      "ms": 166,
+      "total": 119536,
       "path": "from"
     },
     {
@@ -104,8 +104,8 @@
       ],
       "priority": 6,
       "searchable": true,
-      "ms": 317,
-      "total": 119137,
+      "ms": 352,
+      "total": 119219,
       "path": "from"
     },
     {
@@ -118,8 +118,8 @@
       ],
       "priority": 7,
       "searchable": true,
-      "ms": 211,
-      "total": 125559,
+      "ms": 291,
+      "total": 125620,
       "path": "from"
     },
     {
@@ -133,8 +133,8 @@
       ],
       "priority": 8,
       "searchable": false,
-      "ms": 122,
-      "total": 120047,
+      "ms": 141,
+      "total": 120129,
       "path": "from"
     },
     {
@@ -147,8 +147,8 @@
       ],
       "priority": 9,
       "searchable": true,
-      "ms": 598,
-      "total": 92875,
+      "ms": 525,
+      "total": 92939,
       "path": "from"
     },
     {
@@ -162,8 +162,8 @@
       ],
       "priority": 10,
       "searchable": true,
-      "ms": 1425,
-      "total": 99433,
+      "ms": 796,
+      "total": 99449,
       "path": "from"
     },
     {
@@ -176,8 +176,8 @@
       ],
       "priority": 11,
       "searchable": true,
-      "ms": 437,
-      "total": 92875,
+      "ms": 521,
+      "total": 92939,
       "path": "from"
     },
     {
@@ -190,8 +190,8 @@
       ],
       "priority": 12,
       "searchable": true,
-      "ms": 321,
-      "total": 49944,
+      "ms": 437,
+      "total": 49959,
       "path": "from"
     },
     {
@@ -204,8 +204,8 @@
       ],
       "priority": 13,
       "searchable": true,
-      "ms": 145,
-      "total": 126694,
+      "ms": 213,
+      "total": 126729,
       "path": "std"
     },
     {
@@ -218,7 +218,7 @@
       ],
       "priority": 14,
       "searchable": true,
-      "ms": 205,
+      "ms": 606,
       "total": 0,
       "path": "custom"
     },
@@ -233,8 +233,8 @@
       ],
       "priority": 15,
       "searchable": true,
-      "ms": 644,
-      "total": 126680,
+      "ms": 698,
+      "total": 126715,
       "path": "from"
     },
     {
@@ -248,9 +248,22 @@
       ],
       "priority": 16,
       "searchable": true,
-      "ms": 1411,
-      "total": 71891,
+      "ms": 1598,
+      "total": 71956,
       "path": "from"
+    },
+    {
+      "id": "hub_ffzy1_tv",
+      "name": "🥗┃非凡┃资源",
+      "api": "http://ffzy1.tv/api.php/provide/vod/",
+      "tags": [
+        "自动发现"
+      ],
+      "priority": 60,
+      "searchable": true,
+      "ms": 171,
+      "total": 99450,
+      "path": "std"
     },
     {
       "id": "hub_suoniapi_com",
@@ -261,8 +274,8 @@
       ],
       "priority": 60,
       "searchable": true,
-      "ms": 183,
-      "total": 150488,
+      "ms": 311,
+      "total": 150548,
       "path": "std"
     },
     {
@@ -274,21 +287,8 @@
       ],
       "priority": 60,
       "searchable": true,
-      "ms": 480,
-      "total": 174199,
-      "path": "std"
-    },
-    {
-      "id": "hub_ffzy1_tv",
-      "name": "🥗┃非凡┃资源",
-      "api": "http://ffzy1.tv/api.php/provide/vod/",
-      "tags": [
-        "自动发现"
-      ],
-      "priority": 60,
-      "searchable": true,
-      "ms": 530,
-      "total": 99434,
+      "ms": 566,
+      "total": 174334,
       "path": "std"
     }
   ]
