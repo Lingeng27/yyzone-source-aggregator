@@ -1,6 +1,6 @@
 {
   "name": "YY ZONE 点播源库",
-  "updatedAt": "2026-12-05T22:55:56Z",
+  "updatedAt": "2026-12-06T23:04:23Z",
   "count": 20,
   "unavailable": [],
   "sources": [
@@ -16,8 +16,8 @@
       ],
       "priority": 0,
       "searchable": true,
-      "ms": 540,
-      "total": 167090,
+      "ms": 555,
+      "total": 167268,
       "path": "from"
     },
     {
@@ -31,8 +31,8 @@
       ],
       "priority": 1,
       "searchable": true,
-      "ms": 997,
-      "total": 76498,
+      "ms": 1710,
+      "total": 76565,
       "path": "from"
     },
     {
@@ -46,8 +46,8 @@
       ],
       "priority": 2,
       "searchable": true,
-      "ms": 427,
-      "total": 118460,
+      "ms": 145,
+      "total": 118544,
       "path": "from"
     },
     {
@@ -61,8 +61,8 @@
       ],
       "priority": 3,
       "searchable": false,
-      "ms": 503,
-      "total": 120114,
+      "ms": 576,
+      "total": 120198,
       "path": "from"
     },
     {
@@ -76,8 +76,8 @@
       ],
       "priority": 4,
       "searchable": false,
-      "ms": 505,
-      "total": 119053,
+      "ms": 142,
+      "total": 119137,
       "path": "from"
     },
     {
@@ -91,7 +91,7 @@
       "priority": 5,
       "searchable": true,
       "ms": 166,
-      "total": 119536,
+      "total": 119620,
       "path": "from"
     },
     {
@@ -104,8 +104,8 @@
       ],
       "priority": 6,
       "searchable": true,
-      "ms": 352,
-      "total": 119219,
+      "ms": 348,
+      "total": 119303,
       "path": "from"
     },
     {
@@ -118,8 +118,8 @@
       ],
       "priority": 7,
       "searchable": true,
-      "ms": 291,
-      "total": 125620,
+      "ms": 256,
+      "total": 125709,
       "path": "from"
     },
     {
@@ -133,8 +133,8 @@
       ],
       "priority": 8,
       "searchable": false,
-      "ms": 141,
-      "total": 120129,
+      "ms": 322,
+      "total": 120213,
       "path": "from"
     },
     {
@@ -147,8 +147,8 @@
       ],
       "priority": 9,
       "searchable": true,
-      "ms": 525,
-      "total": 92939,
+      "ms": 526,
+      "total": 92990,
       "path": "from"
     },
     {
@@ -162,8 +162,8 @@
       ],
       "priority": 10,
       "searchable": true,
-      "ms": 796,
-      "total": 99449,
+      "ms": 742,
+      "total": 99467,
       "path": "from"
     },
     {
@@ -176,8 +176,8 @@
       ],
       "priority": 11,
       "searchable": true,
-      "ms": 521,
-      "total": 92939,
+      "ms": 458,
+      "total": 92990,
       "path": "from"
     },
     {
@@ -190,8 +190,8 @@
       ],
       "priority": 12,
       "searchable": true,
-      "ms": 437,
-      "total": 49959,
+      "ms": 347,
+      "total": 49983,
       "path": "from"
     },
     {
@@ -204,8 +204,8 @@
       ],
       "priority": 13,
       "searchable": true,
-      "ms": 213,
-      "total": 126729,
+      "ms": 353,
+      "total": 126777,
       "path": "std"
     },
     {
@@ -218,7 +218,7 @@
       ],
       "priority": 14,
       "searchable": true,
-      "ms": 606,
+      "ms": 723,
       "total": 0,
       "path": "custom"
     },
@@ -233,8 +233,8 @@
       ],
       "priority": 15,
       "searchable": true,
-      "ms": 698,
-      "total": 126715,
+      "ms": 717,
+      "total": 126763,
       "path": "from"
     },
     {
@@ -248,8 +248,8 @@
       ],
       "priority": 16,
       "searchable": true,
-      "ms": 1598,
-      "total": 71956,
+      "ms": 1030,
+      "total": 72005,
       "path": "from"
     },
     {
@@ -261,8 +261,8 @@
       ],
       "priority": 60,
       "searchable": true,
-      "ms": 171,
-      "total": 99450,
+      "ms": 174,
+      "total": 99468,
       "path": "std"
     },
     {
@@ -274,8 +274,8 @@
       ],
       "priority": 60,
       "searchable": true,
-      "ms": 311,
-      "total": 150548,
+      "ms": 273,
+      "total": 150636,
       "path": "std"
     },
     {
@@ -287,8 +287,8 @@
       ],
       "priority": 60,
       "searchable": true,
-      "ms": 566,
-      "total": 174334,
+      "ms": 557,
+      "total": 174441,
       "path": "std"
     }
   ]
