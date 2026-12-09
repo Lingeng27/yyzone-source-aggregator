@@ -1,6 +1,6 @@
 {
   "name": "YY ZONE 点播源库",
-  "updatedAt": "2026-12-08T05:33:06Z",
+  "updatedAt": "2026-12-09T02:16:53Z",
   "count": 20,
   "unavailable": [],
   "sources": [
@@ -16,8 +16,8 @@
       ],
       "priority": 0,
       "searchable": true,
-      "ms": 590,
-      "total": 167510,
+      "ms": 567,
+      "total": 167642,
       "path": "from"
     },
     {
@@ -31,8 +31,8 @@
       ],
       "priority": 1,
       "searchable": true,
-      "ms": 2001,
-      "total": 76694,
+      "ms": 873,
+      "total": 76756,
       "path": "from"
     },
     {
@@ -46,8 +46,8 @@
       ],
       "priority": 2,
       "searchable": true,
-      "ms": 184,
-      "total": 118669,
+      "ms": 150,
+      "total": 118732,
       "path": "from"
     },
     {
@@ -61,8 +61,8 @@
       ],
       "priority": 3,
       "searchable": false,
-      "ms": 651,
-      "total": 120323,
+      "ms": 524,
+      "total": 120386,
       "path": "from"
     },
     {
@@ -76,8 +76,8 @@
       ],
       "priority": 4,
       "searchable": false,
-      "ms": 141,
-      "total": 119262,
+      "ms": 157,
+      "total": 119325,
       "path": "from"
     },
     {
@@ -90,8 +90,8 @@
       ],
       "priority": 5,
       "searchable": true,
-      "ms": 305,
-      "total": 119745,
+      "ms": 161,
+      "total": 119808,
       "path": "from"
     },
     {
@@ -104,8 +104,8 @@
       ],
       "priority": 6,
       "searchable": true,
-      "ms": 318,
-      "total": 119428,
+      "ms": 770,
+      "total": 119491,
       "path": "from"
     },
     {
@@ -118,8 +118,8 @@
       ],
       "priority": 7,
       "searchable": true,
-      "ms": 345,
-      "total": 125803,
+      "ms": 272,
+      "total": 125867,
       "path": "from"
     },
     {
@@ -133,8 +133,8 @@
       ],
       "priority": 8,
       "searchable": false,
-      "ms": 249,
-      "total": 120338,
+      "ms": 166,
+      "total": 120401,
       "path": "from"
     },
     {
@@ -147,8 +147,8 @@
       ],
       "priority": 9,
       "searchable": true,
-      "ms": 475,
-      "total": 93051,
+      "ms": 512,
+      "total": 93098,
       "path": "from"
     },
     {
@@ -162,8 +162,8 @@
       ],
       "priority": 10,
       "searchable": true,
-      "ms": 825,
-      "total": 99489,
+      "ms": 1315,
+      "total": 99495,
       "path": "from"
     },
     {
@@ -176,8 +176,8 @@
       ],
       "priority": 11,
       "searchable": true,
-      "ms": 679,
-      "total": 93051,
+      "ms": 460,
+      "total": 93098,
       "path": "from"
     },
     {
@@ -190,8 +190,8 @@
       ],
       "priority": 12,
       "searchable": true,
-      "ms": 404,
-      "total": 49995,
+      "ms": 386,
+      "total": 50005,
       "path": "from"
     },
     {
@@ -204,8 +204,8 @@
       ],
       "priority": 13,
       "searchable": true,
-      "ms": 244,
-      "total": 126850,
+      "ms": 233,
+      "total": 126882,
       "path": "std"
     },
     {
@@ -218,7 +218,7 @@
       ],
       "priority": 14,
       "searchable": true,
-      "ms": 629,
+      "ms": 513,
       "total": 0,
       "path": "custom"
     },
@@ -233,8 +233,8 @@
       ],
       "priority": 15,
       "searchable": true,
-      "ms": 664,
-      "total": 126836,
+      "ms": 560,
+      "total": 126874,
       "path": "from"
     },
     {
@@ -248,8 +248,8 @@
       ],
       "priority": 16,
       "searchable": true,
-      "ms": 1945,
-      "total": 72086,
+      "ms": 1458,
+      "total": 72112,
       "path": "from"
     },
     {
@@ -261,8 +261,8 @@
       ],
       "priority": 60,
       "searchable": true,
-      "ms": 268,
-      "total": 150729,
+      "ms": 260,
+      "total": 150789,
       "path": "std"
     },
     {
@@ -274,8 +274,8 @@
       ],
       "priority": 60,
       "searchable": true,
-      "ms": 611,
-      "total": 174650,
+      "ms": 539,
+      "total": 174754,
       "path": "std"
     },
     {
@@ -287,8 +287,8 @@
       ],
       "priority": 60,
       "searchable": true,
-      "ms": 736,
-      "total": 99490,
+      "ms": 949,
+      "total": 99496,
       "path": "std"
     }
   ]
