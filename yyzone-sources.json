@@ -1,7 +1,7 @@
 {
   "name": "YY ZONE 点播源库",
-  "updatedAt": "2026-12-09T02:16:53Z",
-  "count": 20,
+  "updatedAt": "2026-12-10T06:33:41Z",
+  "count": 19,
   "unavailable": [],
   "sources": [
     {
@@ -16,8 +16,8 @@
       ],
       "priority": 0,
       "searchable": true,
-      "ms": 567,
-      "total": 167642,
+      "ms": 412,
+      "total": 167856,
       "path": "from"
     },
     {
@@ -31,8 +31,8 @@
       ],
       "priority": 1,
       "searchable": true,
-      "ms": 873,
-      "total": 76756,
+      "ms": 1076,
+      "total": 76811,
       "path": "from"
     },
     {
@@ -46,8 +46,8 @@
       ],
       "priority": 2,
       "searchable": true,
-      "ms": 150,
-      "total": 118732,
+      "ms": 389,
+      "total": 118877,
       "path": "from"
     },
     {
@@ -61,8 +61,8 @@
       ],
       "priority": 3,
       "searchable": false,
-      "ms": 524,
-      "total": 120386,
+      "ms": 155,
+      "total": 120519,
       "path": "from"
     },
     {
@@ -76,8 +76,8 @@
       ],
       "priority": 4,
       "searchable": false,
-      "ms": 157,
-      "total": 119325,
+      "ms": 128,
+      "total": 119457,
       "path": "from"
     },
     {
@@ -90,8 +90,8 @@
       ],
       "priority": 5,
       "searchable": true,
-      "ms": 161,
-      "total": 119808,
+      "ms": 263,
+      "total": 119952,
       "path": "from"
     },
     {
@@ -104,8 +104,8 @@
       ],
       "priority": 6,
       "searchable": true,
-      "ms": 770,
-      "total": 119491,
+      "ms": 334,
+      "total": 119636,
       "path": "from"
     },
     {
@@ -118,8 +118,8 @@
       ],
       "priority": 7,
       "searchable": true,
-      "ms": 272,
-      "total": 125867,
+      "ms": 248,
+      "total": 125921,
       "path": "from"
     },
     {
@@ -133,8 +133,8 @@
       ],
       "priority": 8,
       "searchable": false,
-      "ms": 166,
-      "total": 120401,
+      "ms": 240,
+      "total": 120546,
       "path": "from"
     },
     {
@@ -147,8 +147,8 @@
       ],
       "priority": 9,
       "searchable": true,
-      "ms": 512,
-      "total": 93098,
+      "ms": 495,
+      "total": 93165,
       "path": "from"
     },
     {
@@ -162,8 +162,8 @@
       ],
       "priority": 10,
       "searchable": true,
-      "ms": 1315,
-      "total": 99495,
+      "ms": 1644,
+      "total": 99516,
       "path": "from"
     },
     {
@@ -176,8 +176,8 @@
       ],
       "priority": 11,
       "searchable": true,
-      "ms": 460,
-      "total": 93098,
+      "ms": 722,
+      "total": 93165,
       "path": "from"
     },
     {
@@ -190,8 +190,8 @@
       ],
       "priority": 12,
       "searchable": true,
-      "ms": 386,
-      "total": 50005,
+      "ms": 435,
+      "total": 50019,
       "path": "from"
     },
     {
@@ -204,8 +204,8 @@
       ],
       "priority": 13,
       "searchable": true,
-      "ms": 233,
-      "total": 126882,
+      "ms": 242,
+      "total": 126919,
       "path": "std"
     },
     {
@@ -218,7 +218,7 @@
       ],
       "priority": 14,
       "searchable": true,
-      "ms": 513,
+      "ms": 622,
       "total": 0,
       "path": "custom"
     },
@@ -233,8 +233,8 @@
       ],
       "priority": 15,
       "searchable": true,
-      "ms": 560,
-      "total": 126874,
+      "ms": 710,
+      "total": 126905,
       "path": "from"
     },
     {
@@ -248,8 +248,8 @@
       ],
       "priority": 16,
       "searchable": true,
-      "ms": 1458,
-      "total": 72112,
+      "ms": 1545,
+      "total": 72181,
       "path": "from"
     },
     {
@@ -261,8 +261,8 @@
       ],
       "priority": 60,
       "searchable": true,
-      "ms": 260,
-      "total": 150789,
+      "ms": 233,
+      "total": 150843,
       "path": "std"
     },
     {
@@ -274,21 +274,8 @@
       ],
       "priority": 60,
       "searchable": true,
-      "ms": 539,
-      "total": 174754,
-      "path": "std"
-    },
-    {
-      "id": "hub_ffzy1_tv",
-      "name": "🥗┃非凡┃资源",
-      "api": "http://ffzy1.tv/api.php/provide/vod/",
-      "tags": [
-        "自动发现"
-      ],
-      "priority": 60,
-      "searchable": true,
-      "ms": 949,
-      "total": 99496,
+      "ms": 682,
+      "total": 174903,
       "path": "std"
     }
   ]
