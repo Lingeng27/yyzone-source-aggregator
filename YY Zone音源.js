@@ -1,12 +1,17 @@
 /*!
  * @name YY Zone🎵音源
  * @description 五大平台(wy/tx/kw/kg/mg)聚合直链音源｜基于桌面《洛雪音乐-源》旧源包(41 个 js)逐个实测 + GitHub 上游最新版交叉比对后重建｜每条链路经真实取链 + HTTP Range 音频校验｜按音质能力分层 + 优先级并发 + 串行兜底｜链路健康度与实测延迟动态排序｜结果缓存｜音质自动降级｜kg/mg 支持按歌名跨平台兜底
- * @version 1.4.0
+ * @version 1.4.1
  * @platform 双端自适应：桌面端含 192k，手机/TV 端自动去掉 192k（也可用导出的手机端专用文件强制关闭）
  * @author YY Zone
  * @license MIT
- * @update 2026-12-02
+ * @update 2026-12-13
  * @changelog
+ *   - 1.4.1 (2026-12-13) 手机端起播失败兜底修复 + 二次清死链：
+ *     · 完整性门槛 97% → 90%：2:48 vs 3:00（93%）这类近完整版本不再被误判残片；已出声进度在涨时按 90% 容差放行
+ *     · 普通链也按 Range 总字节数判试听片段（<500KB），不再只认 .aac；短 mp3/ogg 片段提前剔除
+ *     · ogg 封装降为候补：mp3/flac/aac 完整曲优先，ogg 留到最后，部分安卓 WebView 解不开 ogg 时不再优先踩坑
+ *     · 清掉 4 条确定性死链：ikun网易 c.wwwweb.top 410 Gone、星海网易 yy1.zddyr.top DNS 不解析、星海KG 同域名 DNS 不解析、HuibqQQ lxmusicapi.onrender.com 9s 超时
  *   - 1.4.0 (2026-12-02) 全网复查 + 清死链。重新拉取 pdone 仓库当前全部 19 个在线源（changqing/feichangdao/fish/flower/grass/helloworld/huanyin/huibq/hyw/ikun/jiexiang/juhe/qdy/qingliang/sixyin/suyin/xinghai/xinglan/yuningxi），并对旧版每条链路跑逐档回归 + Range 校验，链路 29 → 24 条：
  *     · wy 新增「星海网易」yy1.zddyr.top（星海 v3.2.22 新后端，带 name+singer+songmid+quality 即出链；实测 320k 9.55MB / 128k 3.82MB / flac24bit 27.4MB 真 flac）、「念心网易」mcp.nianxinxz.com/share/ceshi/wy.php（standard/exhigh/lossless 三档全通）
  *     · kg「星海KG」修活：老域名 yy.zddyr.top 已停止解析，改用 yy1.zddyr.top 并补 name/singer（新后端裸传 mainHash 会 410），实测 320k 10.79MB / 128k 4.32MB / flac 31.63MB 真无损，音质从「只挂 320k/128k」恢复全档；不再需要 3s 兜底超时
@@ -281,7 +286,7 @@ const H_JSON = { Accept: 'application/json' }
 const H_WY = { Referer: 'https://music.163.com/' }
 const H_KW = { Referer: 'https://www.kuwo.cn/' }
 
-// ==================== 酷我检索（跨平台兜底用） ==================== */
+// ==================== 酷我检索（跨平台兜底用） ====================
 const KUWO_CAR_SRC = 'kwplayercar_ar_6.0.1.0_apk_keluze.apk'
 
 /** 解析酷我搜索的伪 JSON（字段按字母序、ARTIST 在 MUSICRID 之前、NAME 在之后）：
@@ -335,34 +340,14 @@ function pickKuwoExact(list, name, singer) {
 //   from     溯源：这条链路来自旧包哪个文件 / 哪个上游
 const CHAIN = {
   wy: [
-    /* r74 全链路体检（8 首样本 · 320k 档）：ikun 8/8 平均 115ms、bileizhen 8/8 平均 1.3s、
-       溯音163 3/8 136ms、星海GD 5/8 2.8s、网易官方 0/8（匿名不下发 url）、HYW 3/8 平均 6.7s（最慢失败 12s）。
-       已下架的死链：Huibq（onrender Service Suspended 503）、FFAPI（ECONNREFUSED）、lzmhhh（401 NEED_PASS）。
-       顺序改为「快而全 → 慢而全 → 覆盖不足 → 只做兜底」，避免一条慢链路把切歌拖到十几秒。 */
-    {
-      name: 'ikun网易',
-      from: '旧包 ikun 系（ikunshare 域名已死，仅此中转 endpoint 存活）· r74 实测 flac/320k/128k 全档 8/8',
-      q: ['flac24bit', 'flac', '320k', '128k'],
-      build: () => 'https://c.wwwweb.top/music/url',
-      opts: c => ({
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Api-Key': '' },
-        body: JSON.stringify({ source: 'wy', musicId: c.id, quality: c.q }),
-      }),
-    },
+    /* 1.62.21 链路体检（晴天/百花香两首 · 320k）：bileizhen ✓、念心 ✓、官方(部分曲) ✓。
+       已清死链：ikun网易 c.wwwweb.top 410 Gone；星海网易 yy1.zddyr.top DNS 不解析。 */
     {
       name: 'bileizhen网易',
       from: 'pdone 轻量音源 v2.1.0 · r74 实测 lossless/exhigh/standard 三档全通，直接回音频流（无需二次解析）',
       asStream: true,
       q: ['flac24bit', 'flac', '320k', '128k'],
       build: c => `https://api.bileizhen.top/api/netease?id=${enc(c.id)}&level=${BIZ_LEVEL[c.q] || 'exhigh'}`,
-    },
-    {
-      name: '星海网易',
-      from: 'pdone 2026-11-30 星海 v3.2.22 新后端 yy1.zddyr.top（老域名 yy.zddyr.top 已停解析）· 12-02 实测 320k 9.55MB / 128k 3.82MB / flac24bit 27.4MB 真 flac，全档 206',
-      // 只要 name+singer+songmid+quality 就出链，interval/albumName 可省
-      timeout: 6000,
-      build: c => `https://yy1.zddyr.top/lx/api/?source=netease&name=${enc(c.name)}&singer=${enc(c.singer)}&songmid=${enc(c.id)}&quality=${enc(c.q)}`,
     },
     {
       name: '念心网易',
@@ -372,7 +357,7 @@ const CHAIN = {
     },
     {
       name: '网易官方',
-      from: '旧包 晴天 / FreeListen 同款官方接口 · 匿名不下发 url（0/8），仅登录态可用，留作最后兜底',
+      from: '旧包 晴天 / FreeListen 同款官方接口 · 匿名部分曲不下发 url（0/8），仅登录态可用，留作最后兜底',
       build: c => `https://music.163.com/api/song/enhance/player/url?id=${enc(c.id)}&ids=%5B${enc(c.id)}%5D&br=${WY_BR[c.q] || '320000'}`,
       headers: H_WY,
       timeout: 4000,
@@ -400,12 +385,6 @@ const CHAIN = {
       name: '流云BaiMusic',
       from: '上游 流云 BaiMusic',
       build: c => `https://api.liuyunidc.cn/baimusic/musicurl.php?source=tx&musicId=${enc(c.id)}&quality=${enc(c.q)}`,
-    },
-    {
-      name: 'HuibqQQ',
-      from: '旧包 Huibq v1.2.0（在线最新版入口）',
-      build: c => `https://lxmusicapi.onrender.com/url/tx/${enc(c.id)}/${enc(c.q)}`,
-      headers: { 'X-Request-Key': 'share-v3' },
     },
     {
       name: '讯汇QQ',
@@ -487,14 +466,6 @@ const CHAIN = {
         const r2 = await httpGet(`https://mobi.kuwo.cn/mobi.s?f=web&user=0&source=${KUWO_CAR_SRC}&type=convert_url_with_sign&br=${KW_BR[c.q] || '320kmp3'}&sig=0&rid=${enc(hit.rid)}`, { headers: H_KW })
         return pickUrl(r2)
       },
-    },
-    {
-      name: '星海KG',
-      from: 'pdone 2026-11-30 星海 v3.2.22 新后端 yy1.zddyr.top（老域名 yy.zddyr.top 已整站不解析）· 12-02 实测 320k 10.79MB / 128k 4.32MB / flac 31.63MB 真无损，全档 206',
-      // 新后端必须带 name+singer+songmid 才出链，裸传 mainHash 会 410
-      timeout: 6000,
-      build: c => `https://yy1.zddyr.top/lx/api/?source=kg&name=${enc(c.name)}&singer=${enc(c.singer)}&songmid=${enc(c.id)}&quality=${enc(c.q)}`,
-      headers: { 'User-Agent': 'Mozilla/5.0' },
     },
   ],
 
@@ -655,6 +626,14 @@ function toSecure(url) {
 }
 
 // ==================== 单链路执行 ====================
+/** 识别直链音频封装：mp3/flac/aac/ogg/m4a…；拿不到返回空串 */
+function audioFmt(u) {
+  const m = /\.(\w{2,5})(?:[?#]|$)/i.exec(String(u || ''))
+  if (m) return m[1].toLowerCase()
+  if (/format=ogg/i.test(String(u || ''))) return 'ogg'
+  return ''
+}
+
 async function runLink(link, ctx) {
   const t0 = Date.now()
   // asStream：build() 直接给的就是可播地址（多为 302 跳真实音频），不需要再解析接口正文
@@ -664,7 +643,7 @@ async function runLink(link, ctx) {
     if (!(await precheck(direct))) throw new Error('直链不可播放')
     const meta = await probeSize(direct)
     const preview = meta.total > 0 && meta.total < 500000
-    return { url: direct, ms: Date.now() - t0, preview }
+    return { url: direct, ms: Date.now() - t0, preview, fmt: audioFmt(direct) }
   }
   const o = (typeof link.opts === 'function' ? link.opts(ctx) : link.opts) || {}
   const body = await httpGet(link.build(ctx), {
@@ -679,9 +658,11 @@ async function runLink(link, ctx) {
   if (!isLikelyAudio(direct)) throw new Error('未取到直链')
   direct = toSecure(direct)
   if (!(await precheck(direct))) throw new Error('直链不可播放')
-  // 酷我对 VIP/付费曲只给 aac 试听片段（约 22s），URL 特征：路径 .aac 或 query 带 format$aac
+  const meta = await probeSize(direct)
+  // 试听片段：aac 特征，或整首不到 500KB（22~30s 试听），或探测出的体积明显偏小
   const preview = /\.aac(?:[?#]|$)/i.test(direct) || /[?&]format\$aac/i.test(direct)
-  return { url: direct, ms: Date.now() - t0, preview }
+    || (meta.total > 0 && meta.total < 500000)
+  return { url: direct, ms: Date.now() - t0, preview, fmt: audioFmt(direct) }
 }
 
 // ==================== 调度：按音质分层 + 优先级并发 + 串行兜底 ====================
@@ -693,12 +674,15 @@ async function tryChain(links, ctx, ck) {
   const batch = linksSorted.slice(0, CFG.concurrent)
   // 试听片段（酷我 VIP 只给 22s aac）先存着，优先继续找完整曲，全挂了再用它兜底
   const weak = []
+  // ogg 封装在部分安卓 WebView 解不开（DEMUXER），mp3/flac/aac 优先；ogg 留到最后候补
+  const oggList = []
   if (batch.length) {
     const results = await Promise.allSettled(batch.map(l => runLink(l, ctx)))
     for (let i = 0; i < results.length; i++) {
       const r = results[i]
       if (r.status === 'fulfilled') {
         if (r.value.preview) { weak.push(r.value); errors.push(batch[i].name + ':仅试听片段'); continue }
+        if (r.value.fmt === 'ogg') { oggList.push(r.value); errors.push(batch[i].name + ':ogg 封装(候补)'); continue }
         markOk(batch[i].name, r.value.ms)
         cacheSet(ck, r.value.url)
         return { url: r.value.url, errors }
@@ -711,6 +695,7 @@ async function tryChain(links, ctx, ck) {
     try {
       const r = await runLink(l, ctx)
       if (r.preview) { weak.push(r); errors.push(l.name + ':仅试听片段'); continue }
+      if (r.fmt === 'ogg') { oggList.push(r); errors.push(l.name + ':ogg 封装(候补)'); continue }
       markOk(l.name, r.ms)
       cacheSet(ck, r.url)
       return { url: r.url, errors }
@@ -723,6 +708,11 @@ async function tryChain(links, ctx, ck) {
     // 所有链路都只有试听 —— 至少把能出声的片段交出去，不让整首歌直接失败
     cacheSet(ck, weak[0].url)
     return { url: weak[0].url, errors, preview: true }
+  }
+  if (oggList.length) {
+    // 没有 mp3/flac/aac 完整曲，才退到 ogg（个别机型可能解不开，已在播放器侧再兜底换源）
+    cacheSet(ck, oggList[0].url)
+    return { url: oggList[0].url, errors, ogg: true }
   }
   return { url: null, errors }
 }
@@ -806,5 +796,5 @@ send(EVENT_NAMES.inited, { openDevTools: false, sources: sourceConfig })
 // 供离线测试脚本调用（载入后可用 node test-chains.js 逐链路实测）
 globalThis.__X = { CFG, CHAIN, getUrl, runLink, tryChain, pickUrl, health, sourceConfig, parseKuwoSearch, pickKuwoExact, toSecure }
 
-console.log(`${TAG} YY Zone🎵音源 v1.4.0（${IS_MOBILE ? '手机/TV端·无192k' : '桌面端·含192k'}）已加载 —— wy/tx/kw/kg/mg，共 ` +
+console.log(`${TAG} YY Zone🎵音源 v1.4.1（${IS_MOBILE ? '手机/TV端·无192k' : '桌面端·含192k'}）已加载 —— wy/tx/kw/kg/mg，共 ` +
   Object.keys(CHAIN).map(p => p + ':' + CHAIN[p].length).join(' / '))
