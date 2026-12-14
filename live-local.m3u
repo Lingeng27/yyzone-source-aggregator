@@ -1,0 +1,7 @@
+#EXTM3U
+#EXTINF:-1 tvg-name="CGTN英语" tvg-id="CGTN" tvg-logo="https://tb.zbds.top/logo/CGTN.png" group-title="央视频道",CGTN英语
+https://english-livebkali.cgtn.com/live/encgtn_0.m3u8
+#EXTINF:-1 tvg-name="CGTN纪录" tvg-id="CGTN纪录" tvg-logo="https://tb.zbds.top/logo/CGTN纪录.png" group-title="纪录频道",CGTN纪录
+https://english-livebkali.cgtn.com/live/doccgtn_0.m3u8
+#EXTINF:-1 tvg-name="河北4K" tvg-id="河北4K" tvg-logo="" group-title="卫视频道",河北4K
+https://event.pull.hebtv.com/live/live101.m3u8
