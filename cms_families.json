@@ -26,10 +26,9 @@
   {
     "id": "cms_jinying",
     "name": "金鹰资源",
-    "tags": ["响应快", "综合", "仅列表"],
+    "tags": ["响应快", "综合", "搜索可用"],
     "priority": 3,
     "line": "jinyingm3u8",
-    "searchable": false,
     "domains": ["jyzyapi.com", "api.jyzyapi.com", "www.jyzyapi.com"]
   },
   {
@@ -88,7 +87,7 @@
     "tags": ["1080P", "剧集全", "欧美日韩"],
     "priority": 10,
     "line": "ffm3u8",
-    "domains": ["ffzy5.tv", "cj.ffzyapi.com", "ffzyapi.com", "api.ffzyapi.com", "ffzy.tv"]
+    "domains": ["ffzy.tv", "api.ffzyapi.com"]
   },
   {
     "id": "cms_modu5",
@@ -107,12 +106,50 @@
     "domains": ["api.apibdzy.com", "apibdzy.com", "www.apibdzy.com"]
   },
   {
+    "id": "cms_dyttcj",
+    "name": "天堂资源",
+    "tags": ["片库8.5万", "搜索准", "双线路"],
+    "priority": 12.5,
+    "domains": ["api.dyttcj.com"]
+  },
+  {
     "id": "cms_niuniu",
     "name": "牛牛资源(1080P)",
-    "tags": ["1080P", "综合"],
+    "tags": ["1080P", "独立片库"],
     "priority": 13,
     "line": "",
+    "searchable": false,
     "domains": ["api.niuniuzy.me", "niuniuzy.me", "www.niuniuzy.me"]
+  },
+  {
+    "id": "cms_juliang",
+    "name": "巨量",
+    "tags": ["双线路", "老剧全", "新片慢"],
+    "priority": 13.2,
+    "domains": ["api.juliang.live"]
+  },
+  {
+    "id": "cms_subo",
+    "name": "速播",
+    "tags": ["全集齐", "双线路", "HLS加密"],
+    "priority": 13.5,
+    "domains": ["subocj.com"]
+  },
+  {
+    "id": "cms_tianya",
+    "name": "天涯资源",
+    "tags": ["片库7.8万", "仅列表", "m3u8直链"],
+    "priority": 13.6,
+    "searchable": false,
+    "domains": ["tyyszy.com"]
+  },
+  {
+    "id": "cms_shandian",
+    "name": "闪电资源",
+    "tags": ["片库12.6万", "仅列表", "m3u8直链"],
+    "priority": 13.7,
+    "searchable": false,
+    "domains": ["sdzyapi.com"]
   },
   {
     "id": "cms_taopian",
@@ -123,19 +160,11 @@
     "domains": ["taopianapi.com"]
   },
   {
-    "id": "cms_zuid",
-    "name": "最大资源",
-    "tags": ["1080P", "片库大", "线路多"],
-    "priority": 15,
-    "line": "zuidam3u8",
-    "domains": ["api.zuidapi.com", "zuidapi.com", "www.zuidapi.com"]
-  },
-  {
     "id": "cms_iqiyi",
     "name": "iqiyi资源",
-    "tags": ["1080P", "起播快", "海外剧"],
+    "tags": ["片库7万", "搜索准", "m3u8直链"],
     "priority": 16,
-    "line": "iqym3u8",
-    "domains": ["www.iqiyizyapi.com", "iqiyizyapi.com"]
+    "line": "",
+    "domains": ["iqiyizy.com"]
   }
 ]
