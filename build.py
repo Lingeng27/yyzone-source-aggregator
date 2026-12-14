@@ -234,34 +234,49 @@ def probe_stream(url):
         return "unknown", 0
 
 
+def _ingest_live(txt, entries, order):
+    cur_inf = None
+    for raw in txt.splitlines():
+        line = raw.rstrip("\r\n")
+        if line.startswith("#EXTM3U"):
+            continue
+        if line.strip() == "":
+            continue
+        if line.startswith("#EXTINF"):
+            cur_inf = line
+        elif line.startswith("#"):
+            if cur_inf is not None:
+                cur_inf += "\n" + line
+        else:
+            u = line.strip()
+            if u not in entries:
+                entries[u] = cur_inf or "#EXTINF:-1,tv"
+                order.append(u)
+            cur_inf = None
+
+
 def build_live():
     sources = load_json("live_sources.json")
     entries = {}  # url -> extinf(可能多行)
     order = []
+
+    # 本地固定补充频道（人工维护、已实测可播），优先并入，再合并远程上游
+    local_extra = os.path.join(ROOT, "live-local.m3u")
+    if os.path.exists(local_extra):
+        try:
+            with open(local_extra, "r", encoding="utf-8") as f:
+                _ingest_live(f.read(), entries, order)
+            print("[live] 本地补充频道 %d 路 <- live-local.m3u" % len(order))
+        except Exception as e:
+            print("  ! 读取本地 live-local.m3u 失败: %s" % e)
+
     for url in sources:
         try:
             txt, _ = fetch(url)
         except Exception as e:
             print("  ! 直播源拉取失败 %s : %s" % (url, e))
             continue
-        cur_inf = None
-        for raw in txt.splitlines():
-            line = raw.rstrip("\r\n")
-            if line.startswith("#EXTM3U"):
-                continue
-            if line.strip() == "":
-                continue
-            if line.startswith("#EXTINF"):
-                cur_inf = line
-            elif line.startswith("#"):
-                if cur_inf is not None:
-                    cur_inf += "\n" + line
-            else:
-                u = line.strip()
-                if u not in entries:
-                    entries[u] = cur_inf or "#EXTINF:-1,tv"
-                    order.append(u)
-                cur_inf = None
+        _ingest_live(txt, entries, order)
     if not order:
         if os.path.exists(os.path.join(ROOT, "live.m3u")):
             print("[live] 本次全部源拉取失败，保留上次缓存 live.m3u")
