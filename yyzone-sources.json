@@ -1,161 +1,342 @@
 {
   "name": "YY ZONE 点播源库",
-  "updatedAt": "2026-12-14T10:00:00Z",
-  "count": 18,
-  "unavailable": [],
+  "updatedAt": "2026-12-15T13:10:23Z",
+  "count": 23,
+  "unavailable": [
+    "cms_juliang"
+  ],
   "sources": [
+    {
+      "id": "cms_liangzi",
+      "name": "量子资源",
+      "api": "https://lzizy1.com/api.php/provide/vod/from/lzm3u8/",
+      "tags": [
+        "片库最大",
+        "1080P",
+        "主力",
+        "短剧全"
+      ],
+      "priority": 0,
+      "searchable": true,
+      "ms": 432,
+      "total": 168499,
+      "path": "from"
+    },
     {
       "id": "cms_360",
       "name": "360资源",
       "api": "https://360zy.com/api.php/provide/vod/from/360zy/",
-      "tags": ["1080P", "响应快", "通用"],
+      "tags": [
+        "1080P",
+        "响应快",
+        "通用"
+      ],
       "priority": 1,
-      "searchable": true
+      "searchable": true,
+      "ms": 862,
+      "total": 77163,
+      "path": "from"
+    },
+    {
+      "id": "cms_jisu",
+      "name": "极速资源",
+      "api": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8/",
+      "tags": [
+        "最快",
+        "动漫",
+        "短剧"
+      ],
+      "priority": 2,
+      "searchable": true,
+      "ms": 447,
+      "total": 119339,
+      "path": "from"
     },
     {
       "id": "cms_jinying",
       "name": "金鹰资源",
       "api": "https://jyzyapi.com/api.php/provide/vod/from/jinyingm3u8/",
-      "tags": ["响应快", "综合", "搜索可用"],
+      "tags": [
+        "响应快",
+        "综合",
+        "搜索可用"
+      ],
       "priority": 3,
-      "searchable": true
+      "searchable": true,
+      "ms": 108,
+      "total": 120983,
+      "path": "from"
     },
     {
       "id": "cms_huya",
       "name": "虎牙采集",
       "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8/",
-      "tags": ["响应快", "剧集", "仅列表"],
+      "tags": [
+        "响应快",
+        "剧集",
+        "仅列表"
+      ],
       "priority": 4,
-      "searchable": false
+      "searchable": false,
+      "ms": 128,
+      "total": 119926,
+      "path": "from"
     },
     {
       "id": "cms_hongniu",
       "name": "红牛资源",
       "api": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/",
-      "tags": ["更新及时", "体育"],
+      "tags": [
+        "更新及时",
+        "体育"
+      ],
       "priority": 5,
-      "searchable": true
+      "searchable": true,
+      "ms": 186,
+      "total": 120414,
+      "path": "from"
     },
     {
       "id": "cms_haohua",
       "name": "豪华资源",
       "api": "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/",
-      "tags": ["综合", "体育"],
+      "tags": [
+        "综合",
+        "体育"
+      ],
       "priority": 6,
-      "searchable": true
+      "searchable": true,
+      "ms": 320,
+      "total": 120098,
+      "path": "from"
     },
     {
       "id": "cms_wujin",
       "name": "无尽资源",
       "api": "https://api.wujinapi.com/api.php/provide/vod/from/wjm3u8/",
-      "tags": ["片库较大", "体育"],
+      "tags": [
+        "片库较大",
+        "体育"
+      ],
       "priority": 7,
-      "searchable": true
+      "searchable": true,
+      "ms": 163,
+      "total": 126329,
+      "path": "from"
     },
     {
       "id": "cms_guangsu",
       "name": "光速资源",
       "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8/",
-      "tags": ["体育", "综合", "仅列表"],
+      "tags": [
+        "体育",
+        "综合",
+        "仅列表"
+      ],
       "priority": 8,
-      "searchable": false
+      "searchable": false,
+      "ms": 102,
+      "total": 121008,
+      "path": "from"
     },
     {
       "id": "cms_modu",
       "name": "魔都资源",
       "api": "https://www.mdzyapi.com/api.php/provide/vod/from/modum3u8/",
-      "tags": ["1080P", "综合"],
+      "tags": [
+        "1080P",
+        "综合"
+      ],
       "priority": 9,
       "searchable": true,
-      "backups": ["https://caiji.moduapi.cc/api.php/provide/vod/from/modum3u8/"]
+      "ms": 545,
+      "total": 93379,
+      "path": "from"
     },
     {
       "id": "cms_feifan",
       "name": "非凡资源",
       "api": "https://ffzy.tv/api.php/provide/vod/from/ffm3u8/",
-      "tags": ["1080P", "剧集全", "欧美日韩"],
+      "tags": [
+        "1080P",
+        "剧集全",
+        "欧美日韩"
+      ],
       "priority": 10,
       "searchable": true,
-      "backups": ["https://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/"]
+      "ms": 1344,
+      "total": 99605,
+      "path": "from"
     },
     {
       "id": "cms_modu5",
       "name": "魔都资源(备线)",
       "api": "https://caiji.moduapi.cc/api.php/provide/vod/from/modum3u8/",
-      "tags": ["1080P", "备用线路"],
+      "tags": [
+        "1080P",
+        "备用线路"
+      ],
       "priority": 11,
-      "searchable": true
+      "searchable": true,
+      "ms": 547,
+      "total": 93379,
+      "path": "from"
     },
     {
       "id": "cms_baidu",
       "name": "百度资源",
       "api": "https://api.apibdzy.com/api.php/provide/vod/from/dbm3u8/",
-      "tags": ["综艺", "短剧"],
+      "tags": [
+        "综艺",
+        "短剧"
+      ],
       "priority": 12,
-      "searchable": true
-    },
-    {
-      "id": "cms_niuniu",
-      "name": "牛牛资源(1080P)",
-      "api": "https://api.niuniuzy.me/api.php/provide/vod",
-      "tags": ["1080P", "独立片库"],
-      "priority": 5.5,
-      "searchable": false
+      "searchable": true,
+      "ms": 2485,
+      "total": 50081,
+      "path": "from"
     },
     {
       "id": "cms_dyttcj",
       "name": "天堂资源",
       "api": "https://api.dyttcj.com/api.php/provide/vod/",
-      "tags": ["片库8.5万", "搜索准", "双线路"],
+      "tags": [
+        "片库8.5万",
+        "搜索准",
+        "双线路"
+      ],
       "priority": 12.5,
-      "searchable": true
+      "searchable": true,
+      "ms": 294,
+      "total": 85609,
+      "path": "std"
     },
     {
-      "id": "cms_juliang",
-      "name": "巨量",
-      "api": "https://api.juliang.live/api/provide/vod/",
-      "tags": ["双线路", "老剧全", "新片慢"],
-      "priority": 13.2,
-      "searchable": true
+      "id": "cms_niuniu",
+      "name": "牛牛资源(1080P)",
+      "api": "https://api.niuniuzy.me/api.php/provide/vod/",
+      "tags": [
+        "1080P",
+        "独立片库"
+      ],
+      "priority": 13,
+      "searchable": false,
+      "ms": 171,
+      "total": 127157,
+      "path": "std"
     },
     {
       "id": "cms_subo",
       "name": "速播",
       "api": "https://subocj.com/api.php/provide/vod/",
-      "tags": ["全集齐", "双线路", "HLS加密"],
+      "tags": [
+        "全集齐",
+        "双线路",
+        "HLS加密"
+      ],
       "priority": 13.5,
-      "searchable": true
+      "searchable": true,
+      "ms": 751,
+      "total": 120930,
+      "path": "std"
+    },
+    {
+      "id": "cms_tianya",
+      "name": "天涯资源",
+      "api": "https://tyyszy.com/api.php/provide/vod/",
+      "tags": [
+        "片库7.8万",
+        "仅列表",
+        "m3u8直链"
+      ],
+      "priority": 13.6,
+      "searchable": false,
+      "ms": 205,
+      "total": 78347,
+      "path": "std"
+    },
+    {
+      "id": "cms_shandian",
+      "name": "闪电资源",
+      "api": "https://sdzyapi.com/api.php/provide/vod/",
+      "tags": [
+        "片库12.6万",
+        "仅列表",
+        "m3u8直链"
+      ],
+      "priority": 13.7,
+      "searchable": false,
+      "ms": 188,
+      "total": 126966,
+      "path": "std"
     },
     {
       "id": "cms_taopian",
       "name": "淘片采集",
       "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
-      "tags": ["直链m3u8", "搜索快"],
+      "tags": [
+        "采集",
+        "更新快"
+      ],
       "priority": 14,
       "searchable": true,
-      "listEnabled": false
+      "ms": 309,
+      "total": 0,
+      "path": "custom"
     },
     {
-      "id": "cms_tianya",
-      "name": "天涯资源",
-      "api": "http://tyyszy.com/api.php/provide/vod/",
-      "tags": ["片库7.8万", "仅列表", "m3u8直链"],
-      "priority": 13.6,
-      "searchable": false
+      "id": "cms_iqiyi",
+      "name": "iqiyi资源",
+      "api": "https://iqiyizy.com/api.php/provide/vod/",
+      "tags": [
+        "片库7万",
+        "搜索准",
+        "m3u8直链"
+      ],
+      "priority": 16,
+      "searchable": true,
+      "ms": 1624,
+      "total": 72410,
+      "path": "std"
     },
     {
-      "id": "cms_shandian",
-      "name": "闪电资源",
-      "api": "http://sdzyapi.com/api.php/provide/vod/",
-      "tags": ["片库12.6万", "仅列表", "m3u8直链"],
-      "priority": 13.7,
-      "searchable": false
+      "id": "hub_suoniapi_com",
+      "name": "🐉┃索尼┃高清",
+      "api": "https://suoniapi.com/api.php/provide/vod/?ac=list",
+      "tags": [
+        "自动发现"
+      ],
+      "priority": 60,
+      "searchable": true,
+      "ms": 119,
+      "total": 151231,
+      "path": "std"
+    },
+    {
+      "id": "hub_app_bfzyapi_com",
+      "name": "🌪️暴风影音",
+      "api": "https://app.bfzyapi.com/api.php/provide/vod/",
+      "tags": [
+        "自动发现"
+      ],
+      "priority": 60,
+      "searchable": true,
+      "ms": 478,
+      "total": 175508,
+      "path": "std"
+    },
+    {
+      "id": "hub_ffzy1_tv",
+      "name": "🥗┃非凡┃资源",
+      "api": "http://ffzy1.tv/api.php/provide/vod/",
+      "tags": [
+        "自动发现"
+      ],
+      "priority": 60,
+      "searchable": true,
+      "ms": 544,
+      "total": 99606,
+      "path": "std"
     }
-  ],
-  "retired": [
-    "cms_zuid",
-    "hub_suoniapi_com",
-    "hub_app_bfzyapi_com",
-    "hub_ffzy1_tv"
   ]
 }
