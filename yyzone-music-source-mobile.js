@@ -263,7 +263,7 @@ function selectQuality(requested, list) {
 }
 
 /** 降级音质列表：从当前档往下排 */
-degradeList(q, list) {
+function degradeList(q, list) {
   const idx = Q_ORDER.indexOf(q)
   if (idx < 0) return []
   const out = []
