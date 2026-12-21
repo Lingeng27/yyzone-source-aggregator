@@ -1,12 +1,18 @@
 /*!
  * @name YY Zone🎵音源
  * @description 五大平台(wy/tx/kw/kg/mg)聚合直链音源｜基于桌面《洛雪音乐-源》旧源包(41 个 js)逐个实测 + GitHub 上游最新版交叉比对后重建｜每条链路经真实取链 + HTTP Range 音频校验｜按音质能力分层 + 优先级并发 + 串行兜底｜链路健康度与实测延迟动态排序｜结果缓存｜音质自动降级｜kg/mg 支持按歌名跨平台兜底
- * @version 1.4.1
+ * @version 2.1.0
  * @platform 双端自适应：桌面端含 192k，手机/TV 端自动去掉 192k（也可用导出的手机端专用文件强制关闭）
  * @author YY Zone
  * @license MIT
- * @update 2026-12-13
+ * @update 2026-12-21
  * @changelog
+ *   - 2.1.0 (2026-12-21) 10 源五平台实测 + kg 补两条真酷狗本体链：
+ *     · 本轮拉取 920329 镜像 10 个源（独家v9 / 安妮v7.01 / 星海v3.2.23 / HYWv1.3.0 / 椰子 / 裤佬v3.1.0 / 墨澜v2.4.0 / 栖弦Dev1.1.2 / HelloWorld / 杰翔V2.3.0），逐平台真实取链 + Range 206 字节校验 + 歌名匹配复核
+ *     · 排除整包混淆：1.js 独家音源 v9（PUA 私有区变量 + RC4 解密 + 远程配置指纹校验）、7.js 墨澜 v2.4.0（阿拉伯语变量混淆 + verify.php 指纹），按收录标准不移植
+ *     · kg 新增「星海kxwa」yy.kxwa.top/lx/api/?source=kg（免令牌，mainHash 取链）：128k/320k mp3（ID3 头 49443303）+ flac（fLaC 头 664c6143）两首全通，fsandroid.tx.kugou.com CDN
+ *     · kg 新增「cyapi酷狗」cyapi.top/API/kugou_music.php（复用 tx 聚合同一把 apikey，不引入第二把 key）：三档返 flac（fLaC 头），data.songName/singerName 与目标匹配，fs.youthandroid2.kugou.com CDN
+ *     · 复核维持：tx 讯汇 xunhuisi / cyapi QQ 仍活（isure6 m4a/mp3 206，歌名匹配）；wy 现有 bileizhen / 念心 / 163 官方仍可用，本轮无强新增（cenguigui 超时、s0o1 500/502、nanorocky 直返音频流不可作 LX url 链，均排除）；kw 现有 7 条仍活，无新增本体；mg 仍全灭（椰子源咪咕出链经路径核对为串歌假阳性，官方 listen-url 无内置设备 token 时软拒 870001/200000）
  *   - 1.4.1 (2026-12-13) 手机端起播失败兜底修复 + 二次清死链：
  *     · 完整性门槛 97% → 90%：2:48 vs 3:00（93%）这类近完整版本不再被误判残片；已出声进度在涨时按 90% 容差放行
  *     · 普通链也按 Range 总字节数判试听片段（<500KB），不再只认 .aac；短 mp3/ogg 片段提前剔除
@@ -277,6 +283,8 @@ const FFAPI_Q = { flac24bit: 'lossless', flac: 'lossless', '320k': 'exhigh', '19
 const NX_WY_LV = { flac24bit: 'lossless', flac: 'lossless', '320k': 'exhigh', '192k': 'exhigh', '128k': 'standard' }
 /* bileizhen 网易音质档映射（r74 实测 lossless/exhigh/standard 三档均出音频流） */
 const BIZ_LEVEL = { flac24bit: 'lossless', flac: 'lossless', '320k': 'exhigh', '192k': 'exhigh', '128k': 'standard' }
+// cyapi 酷狗音质映射（与 tx 聚合同一把 apikey）
+const KG_CY_Q = { flac24bit: 'flac', flac: 'flac', '320k': '320', '128k': '128' }
 const HW_KW_LV = { flac24bit: '2000', flac: '2000', '320k': '320', '192k': '320', '128k': '320' }
 
 const enc = v => encodeURIComponent(String(v === undefined || v === null ? '' : v))
@@ -437,6 +445,20 @@ const CHAIN = {
   ],
 
   kg: [
+    {
+      name: '星海kxwa',
+      from: '星海 v3.2.23 主后端 yy.kxwa.top（旧 zddyr.top 已被注册局封禁，统一迁 kxwa）· 12-21 实测 128k/320k/flac 两首全通免令牌，mainHash 取链，fsandroid.tx.kugou.com CDN',
+      q: ['flac', '320k', '128k'],
+      timeout: 7000,
+      build: c => `https://yy.kxwa.top/lx/api/?source=kg&quality=${enc(c.q)}&mainHash=${enc(kgHashOf(c.mi, c.q) || c.id)}`,
+    },
+    {
+      name: 'cyapi酷狗',
+      from: '上游 cyapi 聚合 · 12-21 实测三档返 flac（fLaC 头），data.songName/singerName 与目标匹配；复用 tx 聚合同一把 apikey，不引入第二把 key，fs.youthandroid2.kugou.com CDN',
+      q: ['flac', '320k', '128k'],
+      timeout: 7000,
+      build: c => `https://cyapi.top/API/kugou_music.php?apikey=1ffdf5733f5d538760e63d7e46ba17438d9f7b9dfc18c51be1109386fd74c3a1&id=${enc(kgHashOf(c.mi, c.q) || c.id)}&quality=${enc(KG_CY_Q[c.q] || '320')}`,
+    },
     {
       name: '酷狗官方(128k)',
       from: 'm.kugou.com 手机版 getSongInfo（cmd=playInfo）· r74 实测：免费曲直接下发 sharefs.kugou.com 完整音频（Range 206 audio/mpeg），付费曲回「需要付费」；无需 cookie，但只给 128k（传 320k/flac 的 hash 仍回 bitRate=128），所以 320k/flac 请求也挂它，先保证能播完整曲',
@@ -796,5 +818,5 @@ send(EVENT_NAMES.inited, { openDevTools: false, sources: sourceConfig })
 // 供离线测试脚本调用（载入后可用 node test-chains.js 逐链路实测）
 globalThis.__X = { CFG, CHAIN, getUrl, runLink, tryChain, pickUrl, health, sourceConfig, parseKuwoSearch, pickKuwoExact, toSecure }
 
-console.log(`${TAG} YY Zone🎵音源 v1.4.1（${IS_MOBILE ? '手机/TV端·无192k' : '桌面端·含192k'}）已加载 —— wy/tx/kw/kg/mg，共 ` +
+console.log(`${TAG} YY Zone🎵音源 v2.1.0（${IS_MOBILE ? '手机/TV端·无192k' : '桌面端·含192k'}）已加载 —— wy/tx/kw/kg/mg，共 ` +
   Object.keys(CHAIN).map(p => p + ':' + CHAIN[p].length).join(' / '))
