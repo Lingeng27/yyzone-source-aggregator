@@ -1,6 +1,6 @@
 {
   "name": "YY ZONE 点播源库",
-  "updatedAt": "2026-12-20T20:26:15Z",
+  "updatedAt": "2026-12-21T23:26:57Z",
   "count": 23,
   "unavailable": [
     "cms_juliang"
@@ -18,8 +18,8 @@
       ],
       "priority": 0,
       "searchable": true,
-      "ms": 541,
-      "total": 169375,
+      "ms": 410,
+      "total": 169483,
       "path": "from"
     },
     {
@@ -33,8 +33,8 @@
       ],
       "priority": 1,
       "searchable": true,
-      "ms": 1048,
-      "total": 77514,
+      "ms": 1000,
+      "total": 77582,
       "path": "from"
     },
     {
@@ -48,8 +48,8 @@
       ],
       "priority": 2,
       "searchable": true,
-      "ms": 378,
-      "total": 119795,
+      "ms": 387,
+      "total": 119890,
       "path": "from"
     },
     {
@@ -63,8 +63,8 @@
       ],
       "priority": 3,
       "searchable": true,
-      "ms": 517,
-      "total": 121449,
+      "ms": 154,
+      "total": 121544,
       "path": "from"
     },
     {
@@ -78,8 +78,8 @@
       ],
       "priority": 4,
       "searchable": false,
-      "ms": 169,
-      "total": 120388,
+      "ms": 139,
+      "total": 120483,
       "path": "from"
     },
     {
@@ -92,8 +92,8 @@
       ],
       "priority": 5,
       "searchable": true,
-      "ms": 292,
-      "total": 120871,
+      "ms": 195,
+      "total": 120966,
       "path": "from"
     },
     {
@@ -106,8 +106,8 @@
       ],
       "priority": 6,
       "searchable": true,
-      "ms": 333,
-      "total": 120553,
+      "ms": 320,
+      "total": 120648,
       "path": "from"
     },
     {
@@ -120,8 +120,8 @@
       ],
       "priority": 7,
       "searchable": true,
-      "ms": 454,
-      "total": 126777,
+      "ms": 187,
+      "total": 126862,
       "path": "from"
     },
     {
@@ -135,8 +135,8 @@
       ],
       "priority": 8,
       "searchable": false,
-      "ms": 529,
-      "total": 121466,
+      "ms": 155,
+      "total": 121561,
       "path": "from"
     },
     {
@@ -149,8 +149,8 @@
       ],
       "priority": 9,
       "searchable": true,
-      "ms": 735,
-      "total": 93578,
+      "ms": 885,
+      "total": 93619,
       "path": "from"
     },
     {
@@ -164,8 +164,8 @@
       ],
       "priority": 10,
       "searchable": true,
-      "ms": 814,
-      "total": 99707,
+      "ms": 1506,
+      "total": 99753,
       "path": "from"
     },
     {
@@ -178,8 +178,8 @@
       ],
       "priority": 11,
       "searchable": true,
-      "ms": 612,
-      "total": 93578,
+      "ms": 935,
+      "total": 93619,
       "path": "from"
     },
     {
@@ -192,8 +192,8 @@
       ],
       "priority": 12,
       "searchable": true,
-      "ms": 356,
-      "total": 50186,
+      "ms": 401,
+      "total": 50199,
       "path": "from"
     },
     {
@@ -207,8 +207,8 @@
       ],
       "priority": 12.5,
       "searchable": true,
-      "ms": 473,
-      "total": 85726,
+      "ms": 376,
+      "total": 85754,
       "path": "std"
     },
     {
@@ -221,8 +221,8 @@
       ],
       "priority": 13,
       "searchable": false,
-      "ms": 242,
-      "total": 127384,
+      "ms": 229,
+      "total": 127425,
       "path": "std"
     },
     {
@@ -236,8 +236,8 @@
       ],
       "priority": 13.5,
       "searchable": true,
-      "ms": 941,
-      "total": 121385,
+      "ms": 947,
+      "total": 121480,
       "path": "std"
     },
     {
@@ -251,8 +251,8 @@
       ],
       "priority": 13.6,
       "searchable": false,
-      "ms": 205,
-      "total": 78554,
+      "ms": 217,
+      "total": 78568,
       "path": "std"
     },
     {
@@ -266,8 +266,8 @@
       ],
       "priority": 13.7,
       "searchable": false,
-      "ms": 267,
-      "total": 127194,
+      "ms": 205,
+      "total": 127235,
       "path": "std"
     },
     {
@@ -280,7 +280,7 @@
       ],
       "priority": 14,
       "searchable": true,
-      "ms": 678,
+      "ms": 333,
       "total": 0,
       "path": "custom"
     },
@@ -295,8 +295,8 @@
       ],
       "priority": 16,
       "searchable": true,
-      "ms": 1715,
-      "total": 72648,
+      "ms": 1216,
+      "total": 72688,
       "path": "std"
     },
     {
@@ -308,8 +308,8 @@
       ],
       "priority": 60,
       "searchable": true,
-      "ms": 186,
-      "total": 99708,
+      "ms": 96,
+      "total": 99754,
       "path": "std"
     },
     {
@@ -321,8 +321,8 @@
       ],
       "priority": 60,
       "searchable": true,
-      "ms": 279,
-      "total": 151626,
+      "ms": 274,
+      "total": 151701,
       "path": "std"
     },
     {
@@ -334,8 +334,8 @@
       ],
       "priority": 60,
       "searchable": true,
-      "ms": 554,
-      "total": 176552,
+      "ms": 558,
+      "total": 176657,
       "path": "std"
     }
   ]
