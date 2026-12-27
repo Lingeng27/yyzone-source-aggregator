@@ -1,6 +1,6 @@
 {
   "name": "YY ZONE 点播源库",
-  "updatedAt": "2026-12-26T20:39:02Z",
+  "updatedAt": "2026-12-27T21:15:58Z",
   "count": 23,
   "unavailable": [
     "cms_juliang"
@@ -18,8 +18,8 @@
       ],
       "priority": 0,
       "searchable": true,
-      "ms": 404,
-      "total": 170204,
+      "ms": 551,
+      "total": 170380,
       "path": "from"
     },
     {
@@ -33,8 +33,8 @@
       ],
       "priority": 1,
       "searchable": true,
-      "ms": 1528,
-      "total": 77995,
+      "ms": 1185,
+      "total": 78006,
       "path": "from"
     },
     {
@@ -48,8 +48,8 @@
       ],
       "priority": 2,
       "searchable": true,
-      "ms": 385,
-      "total": 120338,
+      "ms": 405,
+      "total": 120402,
       "path": "from"
     },
     {
@@ -63,8 +63,8 @@
       ],
       "priority": 3,
       "searchable": true,
-      "ms": 173,
-      "total": 121992,
+      "ms": 729,
+      "total": 122056,
       "path": "from"
     },
     {
@@ -78,8 +78,8 @@
       ],
       "priority": 4,
       "searchable": false,
-      "ms": 128,
-      "total": 120931,
+      "ms": 234,
+      "total": 120995,
       "path": "from"
     },
     {
@@ -92,8 +92,8 @@
       ],
       "priority": 5,
       "searchable": true,
-      "ms": 155,
-      "total": 121414,
+      "ms": 274,
+      "total": 121477,
       "path": "from"
     },
     {
@@ -106,8 +106,8 @@
       ],
       "priority": 6,
       "searchable": true,
-      "ms": 223,
-      "total": 121095,
+      "ms": 331,
+      "total": 121159,
       "path": "from"
     },
     {
@@ -120,8 +120,8 @@
       ],
       "priority": 7,
       "searchable": true,
-      "ms": 164,
-      "total": 127276,
+      "ms": 296,
+      "total": 127373,
       "path": "from"
     },
     {
@@ -135,8 +135,8 @@
       ],
       "priority": 8,
       "searchable": false,
-      "ms": 104,
-      "total": 122009,
+      "ms": 254,
+      "total": 122070,
       "path": "from"
     },
     {
@@ -149,8 +149,8 @@
       ],
       "priority": 9,
       "searchable": true,
-      "ms": 500,
-      "total": 93868,
+      "ms": 636,
+      "total": 93919,
       "path": "from"
     },
     {
@@ -164,8 +164,8 @@
       ],
       "priority": 10,
       "searchable": true,
-      "ms": 670,
-      "total": 99865,
+      "ms": 1276,
+      "total": 99887,
       "path": "from"
     },
     {
@@ -178,8 +178,8 @@
       ],
       "priority": 11,
       "searchable": true,
-      "ms": 485,
-      "total": 93868,
+      "ms": 634,
+      "total": 93919,
       "path": "from"
     },
     {
@@ -192,8 +192,8 @@
       ],
       "priority": 12,
       "searchable": true,
-      "ms": 341,
-      "total": 50270,
+      "ms": 498,
+      "total": 50281,
       "path": "from"
     },
     {
@@ -207,8 +207,8 @@
       ],
       "priority": 12.5,
       "searchable": true,
-      "ms": 251,
-      "total": 85850,
+      "ms": 370,
+      "total": 85862,
       "path": "std"
     },
     {
@@ -221,8 +221,8 @@
       ],
       "priority": 13,
       "searchable": false,
-      "ms": 216,
-      "total": 127595,
+      "ms": 305,
+      "total": 127656,
       "path": "std"
     },
     {
@@ -236,8 +236,8 @@
       ],
       "priority": 13.5,
       "searchable": true,
-      "ms": 725,
-      "total": 121927,
+      "ms": 884,
+      "total": 121991,
       "path": "std"
     },
     {
@@ -251,8 +251,8 @@
       ],
       "priority": 13.6,
       "searchable": false,
-      "ms": 258,
-      "total": 78706,
+      "ms": 233,
+      "total": 78744,
       "path": "std"
     },
     {
@@ -266,8 +266,8 @@
       ],
       "priority": 13.7,
       "searchable": false,
-      "ms": 236,
-      "total": 127469,
+      "ms": 260,
+      "total": 127530,
       "path": "std"
     },
     {
@@ -280,7 +280,7 @@
       ],
       "priority": 14,
       "searchable": true,
-      "ms": 485,
+      "ms": 680,
       "total": 0,
       "path": "custom"
     },
@@ -295,34 +295,8 @@
       ],
       "priority": 16,
       "searchable": true,
-      "ms": 1242,
-      "total": 72935,
-      "path": "std"
-    },
-    {
-      "id": "hub_suoniapi_com",
-      "name": "🐉┃索尼┃高清",
-      "api": "https://suoniapi.com/api.php/provide/vod/?ac=list",
-      "tags": [
-        "自动发现"
-      ],
-      "priority": 60,
-      "searchable": true,
-      "ms": 80,
-      "total": 152061,
-      "path": "std"
-    },
-    {
-      "id": "hub_app_bfzyapi_com",
-      "name": "🌪️暴风影音",
-      "api": "https://app.bfzyapi.com/api.php/provide/vod/",
-      "tags": [
-        "自动发现"
-      ],
-      "priority": 60,
-      "searchable": true,
-      "ms": 406,
-      "total": 177574,
+      "ms": 1814,
+      "total": 72985,
       "path": "std"
     },
     {
@@ -334,8 +308,34 @@
       ],
       "priority": 60,
       "searchable": true,
-      "ms": 640,
-      "total": 99866,
+      "ms": 140,
+      "total": 99888,
+      "path": "std"
+    },
+    {
+      "id": "hub_suoniapi_com",
+      "name": "🐉┃索尼┃高清",
+      "api": "https://suoniapi.com/api.php/provide/vod/?ac=list",
+      "tags": [
+        "自动发现"
+      ],
+      "priority": 60,
+      "searchable": true,
+      "ms": 307,
+      "total": 152142,
+      "path": "std"
+    },
+    {
+      "id": "hub_app_bfzyapi_com",
+      "name": "🌪️暴风影音",
+      "api": "https://app.bfzyapi.com/api.php/provide/vod/",
+      "tags": [
+        "自动发现"
+      ],
+      "priority": 60,
+      "searchable": true,
+      "ms": 526,
+      "total": 177681,
       "path": "std"
     }
   ]
